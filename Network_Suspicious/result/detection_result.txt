@@ -1,0 +1,25 @@
+
+=== ARP Spoofing ===
+ระดับความอันตราย: สูง
+แนวทางป้องกันเบื้องต้น: ตรวจสอบและ alert MAC-IP mapping ที่เปลี่ยนแปลงผิดปกติ
+[!] IP 192.168.1.1 maps to multiple MACs:
+    - MAC: aa:bb:cc:dd:ee:ff at 2025-05-31 22:10:27
+    - MAC: 11:22:33:44:55:66 at 2025-05-31 22:10:28
+
+=== DNS Spoofing ===
+ระดับความอันตราย: ปานกลาง
+แนวทางป้องกันเบื้องต้น: หลีกเลี่ยงการใช้ DNS ที่ไม่น่าเชื่อถือ หรือใช้งาน DNS resolver ภายในองค์กรที่มีการควบคุม
+[!] DNS mismatch for example.com.:
+    - Response: 1.2.3.4 at 2025-05-31 22:10:29
+    - Response: 6.6.6.6 at 2025-05-31 22:10:30
+
+=== DHCP Spoofing ===
+ระดับความอันตราย: สูง
+แนวทางป้องกันเบื้องต้น: จำกัดจำนวน DHCP responses จาก MAC address ที่ไม่รู้จัก
+[!] Multiple DHCP servers detected:
+    - Server: 192.168.1.1 at 2025-05-31 22:10:31
+    - Server: 192.168.1.200 at 2025-05-31 22:10:32
+
+=== ICMP Flood ===
+ระดับความอันตราย: ปานกลาง
+แนวทางป้องกันเบื้องต้น: ใช้ rate limiting บน firewall หรือ router เพื่อลดปริมาณ ICMP
